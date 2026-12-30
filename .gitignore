@@ -9,3 +9,11 @@ tmp/
 .DS_Store
 .idea/
 .vscode/
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.idsig
+local.properties
+android/build/
+android/.gradle/

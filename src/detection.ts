@@ -15,7 +15,7 @@ export function tracker(length: number, sampleRate: number, floor = -54) {
     if (Math.abs(Math.log2(f / recent.at(-1)!)) > 0.006) recent = []
     recent.push(f)
     if (recent.length > 3) recent.shift()
-    return recent.toSorted((a, b) => a - b)[Math.floor(recent.length / 2)]
+    return recent.slice().sort((a, b) => a - b)[Math.floor(recent.length / 2)]
   }
 }
 // Weight local spectral maxima. Chord practice checks pitch classes, not fingering.

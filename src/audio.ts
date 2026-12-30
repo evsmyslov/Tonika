@@ -164,7 +164,9 @@ export function useInput(device: string, gate: number, a4: number, poly = false)
       const name = e instanceof Error ? e.name : ''
       setError(
         name === 'NotAllowedError'
-          ? 'Доступ к микрофону закрыт. Разрешите его в настройках сайта и попробуйте снова.'
+          ? location.hostname === 'appassets.androidplatform.net'
+            ? 'Доступ к микрофону закрыт. В настройках Android выберите «Приложения» → Tonika → «Разрешения» → «Микрофон».'
+            : 'Доступ к микрофону закрыт. Разрешите его в настройках сайта и попробуйте снова.'
           : ['NotFoundError', 'OverconstrainedError'].includes(name)
             ? 'Аудиовход не найден. Проверьте устройство в настройках.'
             : 'Не удалось открыть микрофон. Проверьте, не занят ли он другим приложением.',

@@ -2,9 +2,13 @@
 
 Гитарный и хроматический тюнер на русском языке. Работает на компьютере и телефоне. Анализ звука проходит на устройстве.
 
-**[Открыть Tonika](https://evsmyslov.github.io/Tonika/)** · [Скачать ZIP](https://github.com/evsmyslov/Tonika/archive/refs/heads/main.zip) · [Исходный код](src) · [Тесты](tests/app.spec.ts)
+**[Скачать APK для Android](https://github.com/evsmyslov/Tonika/raw/refs/heads/main/android/releases/Tonika.apk)** · [Открыть Tonika в браузере](https://evsmyslov.github.io/Tonika/) · [Скачать ZIP](https://github.com/evsmyslov/Tonika/archive/refs/heads/main.zip) · [Исходный код](src) · [Тесты](tests/app.spec.ts)
 
-## Установка на телефон
+## Android 8.0 и новее
+
+Скачайте [Tonika.apk](https://github.com/evsmyslov/Tonika/raw/refs/heads/main/android/releases/Tonika.apk) на телефон, откройте файл и нажмите «Установить». В приложении нажмите «Включить микрофон» и разрешите доступ. Все ресурсы уже внутри APK. Тюнер работает без интернета и использует системный Android WebView. [Контрольная сумма SHA-256](android/releases/Tonika.apk.sha256).
+
+## Установка из браузера
 
 Откройте ссылку в браузере телефона или отсканируйте QR-код камерой.
 
@@ -67,6 +71,12 @@ pnpm dev
 | `pnpm verify` | Все проверки, обе сборки и тесты Playwright с виртуальным аудиовходом |
 
 GitHub Pages публикует корень ветки [gh-pages](https://github.com/evsmyslov/Tonika/tree/gh-pages). Для обновления сайта соберите проект, перенесите содержимое `dist/` в корень этой ветки, сохраните пустой файл `.nojekyll` и отправьте изменения в GitHub. Изменения в `main` сами по себе сайт не обновляют.
+
+### Сборка APK
+
+Для Windows нужны PowerShell 7, Python 3.9+ с командой `py`, JDK 17 или 21, Android SDK Platform 36 и Build Tools 36.0.0. Укажите `JAVA_HOME` и `ANDROID_HOME`. Для первой сборки со своим ключом запустите `./android/release.ps1 -CreateKey`. Для обновления увеличьте `versionCode` в манифесте и запустите `./android/release.ps1`. Скрипт пересоберёт автономный HTML и проверит подпись APK.
+
+Приватный ключ и защищённый Windows DPAPI пароль хранятся в `~/.android/tonika-signing`. Для обновлений нужен тот же ключ. Храните резервную копию ключа и пароля в защищённом месте. Файл DPAPI привязан к учётной записи Windows на этом компьютере.
 
 ### Устройство проекта
 
