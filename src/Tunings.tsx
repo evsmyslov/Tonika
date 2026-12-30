@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, Heart, Plus, Search, Trash2, Pencil, Volume2 } from 'lucide-react'
-import { catalog, guitar, instruments, matches, type Tuning } from './catalog'
+import { catalog, guitar, highTuning, instruments, matches, type Tuning } from './catalog'
 import { hz, label, note, clamp } from './music'
 import { Modal, Step, toggle, type Config } from './common'
 import { pluck } from './audio'
@@ -99,7 +99,7 @@ export function Library({
         <Search />
         <input
           type="search"
-          placeholder="Название или ноты, например DADGAD"
+          placeholder="Строй или ноты · DADGAD"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -120,6 +120,9 @@ export function Library({
             <button className="row-main" onClick={() => select(t)} aria-pressed={t.id === current.id}>
               <b>{t.name}</b>
               <small>{t.strings.map((n) => label(n, cfg.naming)).join('  ')}</small>
+              {highTuning(t) && (
+                <small className="error">Повышение более чем на тон · проверьте калибр струн</small>
+              )}
             </button>
             {t.group === 'Мои' && (
               <>

@@ -18,7 +18,7 @@ import {
   Ruler,
 } from 'lucide-react'
 import Intonation from './Intonation'
-import { catalog, initialFavorites, type Tuning } from './catalog'
+import { catalog, highTuning, initialFavorites, type Tuning } from './catalog'
 import { chime, pluck, useInput } from './audio'
 import { hz, midi, note, label, nearestString, signed, clamp } from './music'
 import { A4, Modal, Step, Switch, useStore, type Props } from './common'
@@ -235,7 +235,10 @@ export default function Tuner({ cfg, change }: Props) {
               {error ? (
                 <span className="error">{error}</span>
               ) : (
-                title || 'Нажмите на ноту, чтобы услышать её'
+                title ||
+                (!chromatic && highTuning(current)
+                  ? 'Высокий строй · проверьте калибр струн'
+                  : 'Нажмите на ноту, чтобы услышать её')
               )}
             </div>
           </div>

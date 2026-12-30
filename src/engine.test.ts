@@ -29,12 +29,17 @@ describe('Интервалы и строи', () => {
     })
     expect(new Set(catalog.map((t) => t.id)).size).toBe(catalog.length)
     expect(six.length).toBeGreaterThanOrEqual(100)
+    expect(new Set(six.map((t) => t.strings.join())).size).toBe(six.length)
     for (const t of catalog) {
       expect(t.strings.length).toBeGreaterThan(0)
       expect(t.strings.every((v) => Number.isInteger(v) && v >= 17 && v <= 109)).toBe(true)
     }
     expect(six.find((t) => t.name === 'Drop C')?.strings).toEqual(notes('C2 G2 C3 F3 A3 D4'))
     expect(six.find((t) => matches(t, 'dadgad', 'sharp'))?.strings).toEqual(notes('D2 A2 D3 G3 A3 D4'))
+    expect(six.find((t) => matches(t, 'D Modal', 'flat'))?.strings).toEqual(notes('D2 A2 D3 G3 A3 D4'))
+    expect(six.find((t) => matches(t, 'Drop C Sharp', 'flat'))?.strings).toEqual(
+      notes('C#2 G#2 C#3 F#3 A#3 D#4'),
+    )
   })
 })
 describe('Распознавание высоты', () => {

@@ -11,6 +11,11 @@ export type Tuning = {
 export const guitar = 'Гитара · 6 струн'
 export const catalog: Tuning[] = []
 const standard = notes('E2 A2 D3 G3 B3 E4')
+export function highTuning(t: Tuning) {
+  return (
+    t.instrument === guitar && t.strings.length === 6 && t.strings.some((n, i) => n - standard[i] > 2)
+  )
+}
 const shift = (values: number[], by: number) => values.map((n) => n + by)
 function add(instrument: string, name: string, strings: string | number[], group = 'Основные') {
   const values = typeof strings === 'string' ? notes(strings) : strings
@@ -117,6 +122,7 @@ const other = {
   Тритоны: 'C2 F#2 C3 F#3 C4 F#4',
   Лютневый: 'E2 A2 D3 F#3 B3 E4',
   'Ostrich D': 'D2 D2 D3 D3 D4 D4',
+  'Ostrich D · 1–2–3': 'D2 D3 D3 D4 D4 D4',
   'Ostrich E': 'E2 E2 E3 E3 E4 E4',
   'C Standard с G': 'C2 F2 Bb2 Eb3 G3 G4',
   'Celtic C': 'C2 G2 D3 G3 A3 E4',
@@ -126,7 +132,7 @@ const other = {
   Fmaj7: 'F2 A2 C3 F3 C4 E4',
   'E Modal': 'E2 A2 D3 G3 A3 D4',
   'C Modal': 'C2 G2 C3 G3 Bb3 D4',
-  'D Modal': 'D2 G2 D3 G3 A3 E4',
+  DGDGAE: 'D2 G2 D3 G3 A3 E4',
   'Drop A · E Standard': 'A1 A2 D3 G3 B3 E4',
   'Drop C · E Standard': 'C2 A2 D3 G3 B3 E4',
   'Drop B · E Standard': 'B1 A2 D3 G3 B3 E4',
@@ -149,14 +155,34 @@ add('Гитара · 10 струн', 'Стандартный', 'G#0 C#1 F#1 B1 E
 for (const t of catalog.filter(
   (t) =>
     t.instrument === guitar &&
-    ['Стандартный', 'Drop D', 'D Standard', 'E♭ Standard', 'Open G', 'Open D', 'DADGAD'].includes(
-      t.name,
-    ),
+    [
+      'Стандартный',
+      'Drop D',
+      'D Standard',
+      'E♭ Standard',
+      'Open G',
+      'Open D',
+      'DADGAD',
+      'C Standard',
+      'D♭ Standard',
+      'Drop C♯',
+      'Drop C',
+      'Double Drop D',
+      'Open C',
+      'Open Dm',
+      'Open Gm',
+      'DGDGCD · Gsus4',
+      'DADDAD',
+      'CGCGCD · Csus2',
+      'Open G6',
+      'Open Dadd9',
+    ].includes(t.name),
 )) {
   add(
     'Гитара · 12 струн',
     t.name,
     t.strings.flatMap((v, i) => [v, i < 4 ? v + 12 : v]),
+    t.group,
   )
 }
 family('Баритон', notes('B1 E2 A2 D3 F#3 B3'), 4, 3)
@@ -166,6 +192,7 @@ family('Бас · 6 струн', notes('B0 E1 A1 D2 G2 C3'), 3, 2)
 const more = [
   ['Укулеле', 'High G', 'G4 C4 E4 A4'],
   ['Укулеле', 'Low G', 'G3 C4 E4 A4'],
+  ['Укулеле', 'Slack Key', 'G4 C4 E4 G4'],
   ['Укулеле', 'Баритон', 'D3 G3 B3 E4'],
   ['Укулеле', 'D Standard', 'A4 D4 F#4 B4'],
   ['Гиталеле', '', 'A2 D3 G3 C4 E4 A4'],
@@ -177,6 +204,13 @@ const more = [
   ['Мандолина', 'Унисонные пары', 'G3 G3 D4 D4 A4 A4 E5 E5'],
   ['Мандолина', 'По парам', 'G3 D4 A4 E5'],
   ['Банджо', 'Open G', 'G4 D3 G3 B3 D4'],
+  ['Банджо', 'Open D', 'F#4 D3 F#3 A3 D4'],
+  ['Банджо · тенор', 'Джазовый', 'C3 G3 D4 A4'],
+  ['Банджо · тенор', 'Ирландский', 'G2 D3 A3 E4'],
+  ['Кавакиньо', 'Бразильский', 'D4 G4 B4 D5'],
+  ['Кавакиньо', 'Гитарный', 'D4 G4 B4 E5'],
+  ['Фидл', 'Стандартный', 'G3 D4 A4 E5'],
+  ['Фидл', 'Cross A', 'A3 E4 A4 E5'],
   ['Банджо', 'Double C', 'G4 C3 G3 C4 D4'],
   ['Банджо', 'Sawmill', 'G4 D3 G3 C4 D4'],
   ['Скрипка', '', 'G3 D4 A4 E5'],
@@ -200,12 +234,19 @@ export function matches(t: Tuning, term: string, mode: Naming) {
       .replace(/[\s·-]/g, '')
   const aliases: Record<string, string> = {
     'E♭ Standard': 'Half step down Eb Standard D# Standard На полтона ниже',
-    'D Standard': 'Full step down На тон ниже',
+    'D Standard': 'Full step down Whole step down На тон ниже',
     Стандартный: 'Standard',
     'Open D': 'Vestapol',
     'Open G': 'Spanish',
-    DADGAD: 'Кельтский Celtic Dsus4',
-    'Все кварты': 'All fourths',
+    DADGAD: 'Кельтский Celtic Dsus4 D Modal',
+    'DGDGCD · Gsus4': 'G Modal',
+    'F Standard ↑1': 'Plus1',
+    'F♯ Standard ↑2': 'Plus2',
+    'Open A Slide': 'Open A 2',
+    'Drop C♯': 'Drop C Sharp',
+    DADDAD: 'Double Daddy',
+    'New Standard': 'NST',
+    'Все кварты': 'All fourths All 4th',
     'Все квинты': 'All fifths',
     'Русский · Open G': 'Russian',
   }
@@ -216,6 +257,7 @@ export function matches(t: Tuning, term: string, mode: Naming) {
     t.name,
     t.group,
     aliases[t.name] ?? '',
+    t.strings.map((v) => note(v) + (Math.floor(v / 12) - 1)).join(''),
     alternate,
     t.name.replace(root, flat),
     ...([mode, 'sharp', 'flat'] as const).map((f) => t.strings.map((v) => note(v, f)).join('')),

@@ -207,7 +207,7 @@ function Player({ song, cfg, back }: { song: Song; cfg: Config; back: () => void
       input.frame.power,
       shape.midi.map((n) => n + capo),
     ) > 0.68
-  const last = useRef(0)
+  const waitForRelease = useRef(false)
   const [end, finish] = useState(false)
   const reset = () => {
     finish(false)
@@ -256,9 +256,13 @@ function Player({ song, cfg, back }: { song: Song; cfg: Config; back: () => void
     }
   }, [playing, bpm, guide, index, shape, capo, cfg.a4, slots.length])
   useEffect(() => {
-    if (!smart || !match || Date.now() - last.current < 550) return
+    if (!smart || !match) {
+      waitForRelease.current = false
+      return
+    }
+    if (waitForRelease.current) return
     const timer = setTimeout(() => {
-      last.current = Date.now()
+      waitForRelease.current = true
       advance()
     }, 160)
     return () => clearTimeout(timer)

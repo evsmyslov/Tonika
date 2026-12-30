@@ -237,7 +237,7 @@ export default function Chords({ cfg }: Props) {
                       onChange={(e) => search(e.target.value)}
                     />
                   </label>
-                  <div className="chips">
+                  <div className="chips roots">
                     {Array.from({ length: 12 }, (_, i) => (
                       <button
                         key={i}
