@@ -1,0 +1,38 @@
+{
+  "name": "tonika",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "pnpm check && vite build",
+    "preview": "vite preview",
+    "test": "vitest run src",
+    "test:e2e": "playwright test",
+    "portable": "node scripts/portable.mjs",
+    "verify": "pnpm test && pnpm build && pnpm portable && pnpm test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@tombatossals/chords-db": "0.5.1",
+    "lucide-react": "1.97.0",
+    "pitchy": "4.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+allowBuilds:
+  sharp: true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.97.0
